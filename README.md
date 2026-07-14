@@ -6,7 +6,7 @@ exercise starts with runnable code and takes about 3-5 minutes to read and compl
 ## Start in a Codespace
 
 1. Open this repository on GitHub.
-2. Select **Code**, then **Codespaces**, then **Create codespace on main**.
+2. Select **Code**, then **Codespaces**, then **Create codespace on booth**.
 3. Wait for the terminal to report that the initial `go test ./...` completed.
 4. Open [exercises.md](exercises.md) and choose a scenario.
 
