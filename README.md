@@ -28,7 +28,9 @@ go run ./scenario-05
 Scenario 2 intentionally has no tests yet. `go test` compiles the package until
 you ask Copilot to generate its test file.
 
-To discard tracked changes and retry an exercise:
+### Clean one scenario
+
+To discard tracked changes in one scenario and retry that exercise:
 
 ```sh
 git restore scenario-01
@@ -37,20 +39,26 @@ git restore scenario-01
 `git restore` does not remove untracked files Copilot generates. For example,
 after Scenario 2, `scenario-02/stringutil_test.go` remains unless you remove it.
 
-For a fully clean retry, first preview the untracked files that would be removed:
+Then remove untracked files from that same scenario:
 
 ```sh
-git clean -nd -- scenario-02
+git clean -fd -- scenario-01
 ```
 
-If the preview contains only files you want to delete, remove them:
+Replace `scenario-01` with the scenario you want to reset. The cleanup command
+permanently removes untracked files in that scenario only.
+
+### Clean the whole repository
+
+To restore every tracked file and permanently remove all untracked files across
+the repository, run:
 
 ```sh
-git clean -fd -- scenario-02
+./cleanup.sh
 ```
 
-The cleanup command permanently removes untracked files in that scenario only.
-Replace `scenario-01` or `scenario-02` with the scenario you want to reset.
+The script asks for confirmation before making changes. Use the single-scenario
+commands above when you want to preserve work in other exercises.
 
 ## Repository layout
 
