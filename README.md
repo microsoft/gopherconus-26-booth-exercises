@@ -1,7 +1,7 @@
 # GopherCon GitHub Copilot Exercises
 
-Five short Go exercises for trying GitHub Copilot. Each
-exercise starts with runnable code and takes about 3-5 minutes to read and complete.
+Six Go exercises for trying GitHub Copilot. The first five are short, focused
+tasks. Scenario 6 is a more substantial exercise designed for Agent mode.
 
 ## Start in a Codespace
 
@@ -23,6 +23,7 @@ go test ./scenario-02
 go run ./scenario-03
 go run ./scenario-04
 go run ./scenario-05
+go run ./scenario-06
 ```
 
 Scenario 2 intentionally has no tests yet. `go test` compiles the package until
@@ -63,5 +64,5 @@ commands above when you want to preserve work in other exercises.
 ## Repository layout
 
 Each scenario lives in its own directory so its package can be built and run
-independently. The root `go.mod` lets all five scenarios share one workspace
+independently. The root `go.mod` lets all six scenarios share one workspace
 without requiring external dependencies.
