@@ -1,6 +1,6 @@
 # GopherCon Booth: GitHub Copilot Exercises 🎪
 
-Five short, self-contained Go exercises. Each exercise takes **3–5 minutes**, needs no external dependencies, and shows off a different Copilot superpower. Run all commands from the repository root.
+Six self-contained Go exercises that need no external dependencies and show off different Copilot capabilities. Scenarios 1–5 take **3–5 minutes** each; Scenario 6 is a more substantial Agent mode exercise. Run all commands from the repository root.
 
 ---
 
@@ -187,6 +187,41 @@ func main() {
 > Refactor this to use a `LineItem` struct, return `(float64, error)` instead of printing, and reject negative prices or quantities.
 
 **Learning:** Copilot introduces a proper `LineItem` struct, cleaner API design, and Go error conventions.
+
+---
+
+## Scenario 6: "Build a Service with Agent Mode" 🤖
+**Copilot skill:** Autonomous planning, implementation, testing, and validation
+
+This scenario starts with a runnable but incomplete conference registration API.
+Its contract spans routing, JSON handling, concurrent state, error behavior,
+tests, documentation, and graceful shutdown.
+
+**Instructions:** Open `scenario-06/REQUIREMENTS.md`, open Copilot Chat, and
+select **Conference API Builder** from the agent picker. This custom agent is
+defined in `.github/agents/conference-api-builder.agent.md` and comes with the
+tools, boundaries, workflow, and validation steps for this exercise. Use this
+prompt:
+
+> Implement Scenario 6 according to REQUIREMENTS.md.
+
+Watch the agent inspect multiple files, choose an implementation structure,
+write and revise code, run tests, and react to failures. Before accepting the
+changes, review its diff and ask why it chose its synchronization strategy.
+
+**Try it:** After the agent finishes, run `go run ./scenario-06` and exercise
+the API from another terminal:
+
+```sh
+curl http://localhost:8080/sessions
+curl -X POST http://localhost:8080/sessions/go-agents/registrations \
+	-H 'Content-Type: application/json' \
+	-d '{"attendee":"Gopher"}'
+```
+
+**Learning:** Agent mode can take ownership of a repository-level outcome,
+coordinate changes across files, use terminal feedback, and verify its own work.
+The human still reviews the design, tests, and resulting behavior.
 
 ---
 
